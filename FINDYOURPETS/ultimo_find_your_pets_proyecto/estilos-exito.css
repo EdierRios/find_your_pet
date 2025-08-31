@@ -1,0 +1,112 @@
+/* Estilos específicos para la página de éxito */
+.mensaje-exito {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #155724;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+.icono-exito {
+    font-size: 60px;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.acciones {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-login {
+    background-color: #2c3e50;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.reenvio-correo {
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.reenvio-correo a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.reenvio-correo a:hover {
+    text-decoration: underline;
+}
+
+#mensaje-reenvio {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+#mensaje-reenvio.exito {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mensaje-exito {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .acciones {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+/* Agrega esto a estilos-exito.css */
+#mensaje-reenvio.loading {
+    color: #004085;
+    background-color: #cce5ff;
+    border: 1px solid #b8daff;
+}
+
+#mensaje-reenvio.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}

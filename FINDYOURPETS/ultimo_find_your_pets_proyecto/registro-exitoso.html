@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Exitoso - Find Your Pets</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilos-exito.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Find Your Pets Logo">
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="registro.html">Registro</a>
+                <a href="informacion.html">Información</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero-section" style="background-image: url('images/fondo-mascotas.jpg')">
+        <div class="mensaje-exito">
+            <div class="icono-exito">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>¡Registro Completado!</h1>
+            <p>Tu cuenta en <strong>Find Your Pets</strong> ha sido creada exitosamente.</p>
+            
+            <div class="acciones">
+                <a href="index.html" class="btn">Ir al Inicio</a>
+                <a href="login.html" class="btn btn-login">Iniciar Sesión</a>
+            </div>
+            
+            <div class="reenvio-correo">
+                <p>¿No recibiste el correo? <a href="#" id="reenviar-btn">Reenviar confirmación</a></p>
+                <p id="mensaje-reenvio" class="hidden"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Find Your Pets. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const reenviarBtn = document.getElementById('reenviar-btn');
+    const mensaje = document.getElementById('mensaje-reenvio');
+    
+    if (reenviarBtn && mensaje) {
+        reenviarBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            // Obtener el email del usuario (deberías tenerlo almacenado de alguna forma)
+            const userEmail = sessionStorage.getItem('registered_email') || 'email@usuario.com';
+            
+            // Mostrar estado de carga
+            mensaje.textContent = "Enviando...";
+            mensaje.classList.remove('hidden', 'exito', 'error');
+            mensaje.classList.add('loading');
+            
+            try {
+                const response = await fetch('reenviar-correo.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        email: userEmail,
+                        token: 'token_de_seguridad' // Agregar token CSRF en producción
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    mensaje.textContent = "✔ Correo de verificación reenviado";
+                    mensaje.classList.remove('loading');
+                    mensaje.classList.add('exito');
+                } else {
+                    throw new Error(data.message || 'Error al reenviar el correo');
+                }
+            } catch (error) {
+                mensaje.textContent = `✖ ${error.message}`;
+                mensaje.classList.remove('loading');
+                mensaje.classList.add('error');
+                console.error('Error:', error);
+            }
+            
+            setTimeout(() => {
+                mensaje.classList.add('hidden');
+            }, 5000);
+        });
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+/* Estilos específicos para el formulario de login */
+.form-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    animation: fadeInUp 0.8s ease-out;
+    margin: 20px;
+}
+
+.form-title {
+    color: #2c3e50;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495e;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+.form-group input:focus {
+    border-color: #3498db;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    outline: none;
+}
+
+.form-group input::placeholder {
+    color: #95a5a6;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+.form-options label {
+    display: flex;
+    align-items: center;
+    color: #34495e;
+    cursor: pointer;
+}
+
+.form-options input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    accent-color: #3498db;
+}
+
+.form-options a {
+    color: #3498db;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.form-options a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #3498db, #2c3e50);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #2980b9, #1a252f);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.registro-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+.registro-link a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.registro-link a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto de iconos (opcional) */
+.form-group.email::before,
+.form-group.password::before {
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 15px;
+    top: 40px;
+    color: #95a5a6;
+    font-size: 1rem;
+}
+
+.form-group.email::before {
+    content: "\f0e0"; /* Icono de email */
+}
+
+.form-group.password::before {
+    content: "\f023"; /* Icono de candado */
+}
+
+/* Validación de formulario */
+.form-group.error input {
+    border-color: #e74c3c;
+}
+
+.form-group.success input {
+    border-color: #2ecc71;
+}
+
+.form-group small {
+    color: #e74c3c;
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    visibility: hidden;
+    font-size: 0.8rem;
+}
+
+.form-group.error small {
+    visibility: visible;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .form-container {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    .form-title {
+        font-size: 1.8rem;
+    }
+    
+    .form-group input {
+        padding: 12px 15px;
+    }
+    
+    .btn-login {
+        padding: 12px;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficios - Find Your Pets</title>
+    <link rel="stylesheet" href="estilos-beneficios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de navegación con logo a la izquierda y menú a la derecha -->
+    <nav class="app-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Find Your Pets" onerror="this.src='images/placeholder-logo.png'">
+            </a>
+            
+            <a href="#sidebar" class="menu-toggle">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="user-profile">
+                <img src="images/user-avatar.jpg" alt="Foto de perfil" class="user-avatar">
+                <div class="user-info">
+                    <h4 class="username">Mi Cuenta</h4>
+                </div>
+            </div>
+            <a href="#" class="close-btn">
+                <i class="fas fa-times"></i>
+            </a>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="beneficios.html" class="active"><i class="fas fa-home"></i> Inicio</a>
+            <a href="registro-mascota.php"><i class="fas fa-paw"></i> Registrar Mascota</a>
+            <a href="mascota-perdida.html"><i class="fas fa-search-location"></i> Agregar Mascota Perdida</a>
+            <a href="dar-en-adopcion.html"><i class="fas fa-heart"></i> Dar en Adopción</a>
+            <a href="cuidados.html"><i class="fas fa-book-medical"></i> Cuidados de Mascotas</a>
+            <a href="mensajes.html"><i class="fas fa-comments"></i> Mensajes</a>
+            <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+            <a href="login.html" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+        </nav>
+    </aside>
+    
+    <!-- Overlay para cerrar menú -->
+    <a href="#" class="overlay" id="overlay"></a>
+    
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <section class="main-options">
+            <a href="mascotas-perdidas.html" class="option-card">
+                <div class="option-icon">
+                    <i class="fas fa-search-location"></i>
+                </div>
+                <h2>Navegar en Mascotas Perdidas</h2>
+                <p>Busca y encuentra mascotas perdidas en tu área</p>
+            </a>
+            
+            <a href="mascotas-adopcion.html" class="option-card">
+                <div class="option-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2>Navegar en Mascotas en Adopción</h2>
+                <p>Descubre mascotas que buscan un hogar</p>
+            </a>
+        </section>
+    </main>
+</body>
+</html>

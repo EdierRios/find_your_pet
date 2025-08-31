@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Pets</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        /* Estilos para los botones en la navegación */
+        .nav-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-left: 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .btn-registro-nav {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-login-nav {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .btn-info-nav {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-registro-nav:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-login-nav:hover {
+            background-color: #1a252f;
+        }
+        
+        .btn-info-nav:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Find Your Pets Logo" onerror="this.src='placeholder-logo.png'">
+            </a>
+            <div class="nav-links">
+                <a href="informacion.html" class="btn-info-nav nav-btn">Conoce Más</a>
+                <a href="registro.html" class="btn-registro-nav nav-btn">Regístrate</a>
+                <a href="login.html" class="btn-login-nav nav-btn">Iniciar Sesión</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero-section" style="background-image: url('images/fondo-mascotas.jpg')">
+        <div class="hero-content">
+            <h1>Bienvenidos a Find Your Pets</h1>
+            <p>Encuentra a tu compañero perfecto y dale un hogar lleno de amor</p>
+        </div>
+    </section>
+</body>
+</html>
